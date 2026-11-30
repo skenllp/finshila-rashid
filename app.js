@@ -172,6 +172,7 @@ function reveal(){if(!('IntersectionObserver' in window))return;
 
 /* ---------- RSVP ---------- */
 const yes=$('#yes'),no=$('#no'),toast=$('#toast'),rForm=$('#rsvp'),rSubmit=$('#rSubmit');
+if(rForm&&yes&&no){
 const att=v=>{yes.setAttribute('aria-pressed',v);no.setAttribute('aria-pressed',!v);$('#cntWrap').hidden=!v;};
 yes.onclick=()=>att(true);no.onclick=()=>att(false);
 
@@ -210,4 +211,5 @@ rForm.addEventListener('submit',async e=>{
   toast.className='toast success';toast.textContent='Thank you, '+name+'!';
   rSubmit.textContent='Thank you!';rSubmit.disabled=true;
 });
+}
 })();
